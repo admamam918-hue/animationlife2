@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "animationlife:crystal"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "animationlife:crystal"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "animationlife:crystal"
+      }
+    ]
+  }
+}

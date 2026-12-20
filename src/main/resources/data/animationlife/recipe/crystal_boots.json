@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": "animationlife:crystal_shard"
+  },
+  "result": {
+    "id": "animationlife:crystal_boots",
+    "count": 1
+  }
+}

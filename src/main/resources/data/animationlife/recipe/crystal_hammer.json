@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "#S#",
+    " S "
+  ],
+  "key": {
+    "#": "animationlife:crystal_shard",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "animationlife:crystal_hammer",
+    "count": 1
+  }
+}

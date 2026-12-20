@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "animationlife:block/crystal_block"
+  }
+}

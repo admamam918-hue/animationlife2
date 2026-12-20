@@ -1,0 +1,114 @@
+package com.example.animationlife;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+public class AnimationLife implements ModInitializer {
+    public static final String MOD_ID = "animationlife";
+    public static final int PREP_DURATION_SECONDS = 20 * 60; // 20 دقيقة (1200 ثانية)
+
+    private static final Map<UUID, PrepState> PREP_STATES = new HashMap<>();
+
+    @Override
+    public void onInitialize() {
+        ModContent.initialize();
+
+        PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
+            if (!state.is(ModContent.CRYSTAL_BLOCK)) {
+                return true;
+            }
+            if (!player.isCreative() && !player.getMainHandItem().is(ModContent.CAN_BREAK_CRYSTAL)) {
+                player.sendSystemMessage(Component.literal("الكريستال لا ينكسر إلا بفأس ألماس أو أقوى."));
+                return false;
+            }
+            return true;
+        });
+
+        // عند كسر الكريستال بأداة مناسبة: إسقاط 64 شظية، ظهور Herobrine، وبدء مؤقت تجهيز 20 دقيقة
+        PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
+            if (!state.is(ModContent.CRYSTAL_BLOCK)) {
+                return;
+            }
+            if (!(level instanceof ServerLevel serverLevel) || !(player instanceof ServerPlayer serverPlayer)) {
+                return;
+            }
+
+            // Herobrine appears next to the player (named + tagged so the quest can find him)
+            QuestManager.runCommand(serverLevel.getServer(), serverPlayer,
+                "summon minecraft:mannequin ~2 ~ ~ {Tags:[\\"av_herobrine\\"],CustomName:\\"Herobrine\\",CustomNameVisible:1b,Invulnerable:1b,immovable:1b,hide_description:1b}");
+
+            // the world starts to change (leaves, sea pyramids, stronger mobs)
+            CorruptionManager.corrupt(serverPlayer);
+
+            PrepState prep = PREP_STATES.computeIfAbsent(serverPlayer.getUUID(), id -> new PrepState());
+            prep.active = true;
+            prep.secondsRemaining = PREP_DURATION_SECONDS;
+
+            serverPlayer.sendSystemMessage(
+                Component.literal("Herobrine: ظهرت لك! خذ الـ 64 شظية وجهّز حالك خلال 20 دقيقة. العالم العادي لن يبقى كما كان...")
+            );
+            serverLevel.playSound(
+                null,
+                pos,
+                SoundEvents.ENDER_DRAGON_GROWL,
+                SoundSource.HOSTILE,
+                0.85f,
+                0.85f
+            );
+        });
+
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                if (player.tickCount % 20 == 0) {
+                    tickPrep(player);
+                }
+            }
+            QuestManager.tick(server);
+            CorruptionManager.tick(server);
+        });
+    }
+
+    private static void tickPrep(ServerPlayer player) {
+        PrepState prep = PREP_STATES.get(player.getUUID());
+        if (prep == null || !prep.active) {
+            return;
+        }
+
+        prep.secondsRemaining -= 1;
+        if (prep.secondsRemaining > 0 && prep.secondsRemaining % 300 == 0) {
+            int minutesLeft = prep.secondsRemaining / 60;
+            player.sendSystemMessage(Component.literal("وقت التجهيز المتبقي: " + minutesLeft + " دقائق."));
+        }
+
+        if (prep.secondsRemaining <= 0) {
+            prep.active = false;
+            prep.secondsRemaining = 0;
+            player.sendSystemMessage(
+                Component.literal("انتهى وقت التجهيز! اللعب الفعلي بدأ الآن — توجه إلى قلعة النذر عند X=200 Y=64 Z=200.")
+            );
+            player.level().playSound(
+                null,
+                player.blockPosition(),
+                SoundEvents.LIGHTNING_BOLT_THUNDER,
+                SoundSource.HOSTILE,
+                1.0f,
+                1.0f
+            );
+        }
+    }
+
+    private static class PrepState {
+        boolean active = false;
+        int secondsRemaining = 0;
+    }
+}
