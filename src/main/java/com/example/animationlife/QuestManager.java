@@ -45,7 +45,7 @@ public class QuestManager {
     private static void ensureAllCastles(MinecraftServer server, ServerPlayer player) {
         for (int[] c : CASTLE_CENTERS) {
             String cmd = String.format(
-                "execute in minecraft:the_nether positioned %d %d %d if loaded ~-16 ~ ~-16 if loaded ~16 ~ ~16 if loaded ~-16 ~ ~16 if loaded ~16 ~ ~-16 unless block ~ ~-1 ~ minecraft:crying_obsidian run function animationlife:build_castle",
+                "execute in minecraft:the_nether positioned %d %d %d if loaded ~-16 ~ ~-16 if loaded ~16 ~ ~16 if loaded ~-16 ~ ~16 if loaded ~16 ~ ~-16 unless block ~ ~-2 ~ minecraft:chiseled_polished_blackstone run function animationlife:build_castle",
                 c[0], c[1], c[2]
             );
             runCommand(server, player, cmd);

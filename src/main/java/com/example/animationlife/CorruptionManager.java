@@ -66,7 +66,7 @@ public final class CorruptionManager {
         RandomSource random = level.getRandom();
         BlockPos origin = player.blockPosition();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int i = 0; i < 150; i++) {
+        for (int i = 0; i < 1500; i++) {
             pos.set(origin.getX() + random.nextInt(49) - 24,
                     origin.getY() + random.nextInt(35) - 10,
                     origin.getZ() + random.nextInt(49) - 24);
