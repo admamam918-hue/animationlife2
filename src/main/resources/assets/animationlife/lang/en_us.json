@@ -8,5 +8,6 @@
   "item.animationlife.crystal_sword": "Crystal Sword",
   "item.animationlife.crystal_axe": "Crystal Axe",
   "item.animationlife.crystal_dagger": "Crystal Dagger",
-  "item.animationlife.crystal_hammer": "Crystal Hammer"
+  "item.animationlife.crystal_hammer": "Crystal Hammer",
+  "creativeTab.animationlife": "Animation Life"
 }

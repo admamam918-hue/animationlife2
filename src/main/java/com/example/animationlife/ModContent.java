@@ -1,6 +1,10 @@
 package com.example.animationlife;
 
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -76,6 +80,24 @@ public class ModContent {
     public static final Item CRYSTAL_HAMMER = item("crystal_hammer",
         new Item.Properties().axe(ToolMaterial.DIAMOND, 8.5f, -3.3f).fireResistant());
 
+    public static final ResourceKey<CreativeModeTab> TAB_KEY = ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("main"));
+    public static final CreativeModeTab TAB = FabricCreativeModeTab.builder()
+        .icon(() -> new ItemStack(CRYSTAL_SHARD))
+        .title(Component.translatable("creativeTab.animationlife"))
+        .displayItems((params, output) -> {
+            output.accept(CRYSTAL_BLOCK);
+            output.accept(CRYSTAL_SHARD);
+            output.accept(CRYSTAL_HELMET);
+            output.accept(CRYSTAL_CHESTPLATE);
+            output.accept(CRYSTAL_LEGGINGS);
+            output.accept(CRYSTAL_BOOTS);
+            output.accept(CRYSTAL_SWORD);
+            output.accept(CRYSTAL_AXE);
+            output.accept(CRYSTAL_DAGGER);
+            output.accept(CRYSTAL_HAMMER);
+        })
+        .build();
+
     private static Identifier id(String name) {
         return Identifier.fromNamespaceAndPath(AnimationLife.MOD_ID, name);
     }
@@ -98,6 +120,6 @@ public class ModContent {
     }
 
     public static void initialize() {
-        // Trigger static field registration
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB_KEY, TAB);
     }
 }

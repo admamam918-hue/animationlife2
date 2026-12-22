@@ -45,7 +45,7 @@ public class AnimationLife implements ModInitializer {
 
             // Herobrine appears next to the player (named + tagged so the quest can find him)
             QuestManager.runCommand(serverLevel.getServer(), serverPlayer,
-                "summon minecraft:mannequin ~2 ~ ~ {Tags:[\"av_herobrine\"],CustomName:\"Herobrine\",CustomNameVisible:1b,Invulnerable:1b,immovable:1b,hide_description:1b}");
+                "summon minecraft:mannequin ~2 ~ ~ {profile:{texture:'animationlife:entity/herobrine.png',model:'slim'},Tags:[\"av_herobrine\"],CustomName:\"Herobrine\",CustomNameVisible:1b,Invulnerable:1b,immovable:1b,hide_description:1b}");
 
             // the world starts to change (leaves, sea pyramids, stronger mobs)
             CorruptionManager.corrupt(serverPlayer);

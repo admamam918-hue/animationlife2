@@ -99,7 +99,7 @@ public class QuestManager {
             st.seal = 0;
             st.lastPad = -1;
             runCommand(server, player, String.format(
-                "execute unless entity @e[tag=av_herobrine] run summon minecraft:mannequin %d %d %d {Tags:[\"av_herobrine\"],CustomName:\"Herobrine\",CustomNameVisible:1b,Invulnerable:1b,immovable:1b,hide_description:1b}",
+                "execute unless entity @e[tag=av_herobrine] run summon minecraft:mannequin %d %d %d {profile:{texture:'animationlife:entity/herobrine.png',model:'slim'},Tags:[\"av_herobrine\"],CustomName:\"Herobrine\",CustomNameVisible:1b,Invulnerable:1b,immovable:1b,hide_description:1b}",
                 center[0], center[1], center[2] + 5
             ));
             player.sendSystemMessage(Component.literal("Herobrine: عدت أخيراً. اعبر الأختام بالترتيب: السماء، ثم الشمس، ثم العشب."));
