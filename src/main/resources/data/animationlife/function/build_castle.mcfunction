@@ -1,4 +1,5 @@
-fill ~-18 ~-1 ~-24 ~18 ~22 ~18 air
+fill ~-18 ~-1 ~-24 ~18 ~22 ~-3 air
+fill ~-18 ~-1 ~-2 ~18 ~22 ~18 air
 fill ~-18 ~-5 ~-24 ~18 ~-2 ~18 polished_blackstone_bricks
 fill ~-15 ~-1 ~-15 ~15 ~12 ~15 nether_bricks hollow
 fill ~-3 ~-1 ~-22 ~3 ~-1 ~-16 nether_bricks
