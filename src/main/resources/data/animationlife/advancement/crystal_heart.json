@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:nether/root",
+  "display": {
+    "icon": {
+      "id": "animationlife:crystal_shard"
+    },
+    "title": {
+      "text": "قلب الكريستال"
+    },
+    "description": {
+      "text": "حصلت على شظايا الكريستال من قلعة النذر"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "animationlife:crystal_shard"
+          }
+        ]
+      }
+    }
+  }
+}

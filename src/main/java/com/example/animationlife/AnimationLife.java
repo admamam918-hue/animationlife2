@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -50,6 +51,9 @@ public class AnimationLife implements ModInitializer {
             // the world starts to change (leaves, sea pyramids, stronger mobs)
             CorruptionManager.corrupt(serverPlayer);
 
+            // 64 shards straight into the inventory
+            QuestManager.runCommand(serverLevel.getServer(), serverPlayer, "give @s animationlife:crystal_shard 64");
+
             PrepState prep = PREP_STATES.computeIfAbsent(serverPlayer.getUUID(), id -> new PrepState());
             prep.active = true;
             prep.secondsRemaining = PREP_DURATION_SECONDS;
@@ -70,7 +74,8 @@ public class AnimationLife implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 if (player.tickCount % 20 == 0) {
-                    tickPrep(player);
+                    tickPrep(server, player);
+                    EventManager.tick(server, player);
                 }
             }
             QuestManager.tick(server);
@@ -78,33 +83,25 @@ public class AnimationLife implements ModInitializer {
         });
     }
 
-    private static void tickPrep(ServerPlayer player) {
+    private static void tickPrep(MinecraftServer server, ServerPlayer player) {
         PrepState prep = PREP_STATES.get(player.getUUID());
         if (prep == null || !prep.active) {
             return;
         }
 
         prep.secondsRemaining -= 1;
-        if (prep.secondsRemaining > 0 && prep.secondsRemaining % 300 == 0) {
-            int minutesLeft = prep.secondsRemaining / 60;
-            player.sendSystemMessage(Component.literal("وقت التجهيز المتبقي: " + minutesLeft + " دقائق."));
+        if (prep.secondsRemaining > 0) {
+            // countdown above the hotbar
+            QuestManager.runCommand(server, player, "title @s actionbar {\"text\":\"الوقت المتبقي  "
+                + String.format("%02d:%02d", prep.secondsRemaining / 60, prep.secondsRemaining % 60)
+                + "\",\"color\":\"gold\"}");
+            return;
         }
 
-        if (prep.secondsRemaining <= 0) {
-            prep.active = false;
-            prep.secondsRemaining = 0;
-            player.sendSystemMessage(
-                Component.literal("انتهى وقت التجهيز! اللعب الفعلي بدأ الآن — توجه إلى قلعة النذر عند X=200 Y=64 Z=200.")
-            );
-            player.level().playSound(
-                null,
-                player.blockPosition(),
-                SoundEvents.LIGHTNING_BOLT_THUNDER,
-                SoundSource.HOSTILE,
-                1.0f,
-                1.0f
-            );
-        }
+        prep.active = false;
+        prep.secondsRemaining = 0;
+        player.sendSystemMessage(Component.literal("Herobrine: انتهى الوقت. هم قادمون..."));
+        EventManager.start(server, player);
     }
 
     private static class PrepState {

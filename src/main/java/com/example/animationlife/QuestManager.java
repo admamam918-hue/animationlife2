@@ -45,7 +45,7 @@ public class QuestManager {
     private static void ensureAllCastles(MinecraftServer server, ServerPlayer player) {
         for (int[] c : CASTLE_CENTERS) {
             String cmd = String.format(
-                "execute in minecraft:the_nether positioned %d %d %d if loaded ~-24 ~ ~-24 if loaded ~18 ~ ~18 if loaded ~-24 ~ ~18 if loaded ~18 ~ ~-24 unless block ~ ~-2 ~ minecraft:chiseled_polished_blackstone run function animationlife:build_castle",
+                "execute in minecraft:the_nether positioned %d %d %d if loaded ~-24 ~ ~-24 if loaded ~18 ~ ~18 if loaded ~-24 ~ ~18 if loaded ~18 ~ ~-24 unless block ~ ~-3 ~ minecraft:chiseled_polished_blackstone run function animationlife:build_castle",
                 c[0], c[1], c[2]
             );
             runCommand(server, player, cmd);
@@ -81,6 +81,8 @@ public class QuestManager {
 
         if (wearingFullSet(player)) {
             runCommand(server, player, "effect give @s minecraft:fire_resistance 5 0 true");
+            runCommand(server, player, "effect give @s minecraft:strength 5 1 true");
+            runCommand(server, player, "effect give @s minecraft:resistance 5 0 true");
             if (st.stage == 0) {
                 st.stage = 1;
                 player.sendSystemMessage(Component.literal("صوت غامض: الدرع اكتمل... توجه لإحدى القلاع الأربع في النذر."));
